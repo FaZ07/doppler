@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════════
+   COMPILE — "Tactile Brutalist Paper Dossier"
+   ink-and-fiber material, hard offset shadows, blueprint underlay
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  --paper:   #f9f7f2;   /* unbleached warm premium paper */
+  --paper-2: #f1eee4;   /* folder / inset paper */
+  --ink:     #1a1a1b;   /* dense technical charcoal */
+  --ink-2:   #45453f;   /* secondary ink */
+  --ink-3:   #76746b;   /* tertiary / captions */
+  --stamp:   #ff4500;   /* international orange — active, certified */
+  --stamp-d: #d83a00;
+  --blueprint: #0055ff; /* blueprint blue (used at low opacity) */
+  --redact:  #141414;
+}
+
+* { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0; overflow-x: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* blueprint grid underlay — fixed, faint, behind everything */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(0,85,255,0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,85,255,0.08) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* organic paper grain — fixed, 4% */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 9998; pointer-events: none;
+  opacity: 0.04; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection { background: var(--stamp); color: var(--paper); }
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--paper-2); }
+::-webkit-scrollbar-thumb { background: var(--ink); border: 3px solid var(--paper-2); }
+
+@layer components {
+  /* ── neubrutalist surfaces ─────────────────────────────────── */
+  .brutal {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    box-shadow: 5px 5px 0 0 var(--ink);
+  }
+  .brutal-sm { border: 2px solid var(--ink); border-radius: 0; box-shadow: 3px 3px 0 0 var(--ink); }
+  .brutal-inset { background: var(--paper-2); border: 2px solid var(--ink); border-radius: 0; }
+
+  /* pressable — translate into the shadow on click */
+  .press { transition: transform 0.04s linear, box-shadow 0.04s linear; }
+  .press:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 0 var(--ink) !important; }
+
+  .btn-stamp {
+    background: var(--stamp); color: var(--paper);
+    border: 2px solid var(--ink); border-radius: 0;
+    box-shadow: 5px 5px 0 0 var(--ink);
+    font-weight: 800; letter-spacing: 0.02em;
+  }
+  .btn-ink {
+    background: var(--ink); color: var(--paper);
+    border: 2px solid var(--ink); border-radius: 0;
+    box-shadow: 5px 5px 0 0 var(--stamp);
+  }
+
+  /* ── typography ────────────────────────────────────────────── */
+  .display { font-family: var(--font-sans), sans-serif; font-weight: 800; letter-spacing: -0.035em; line-height: 0.92; }
+  .mono    { font-family: var(--font-mono), monospace; font-variant-numeric: tabular-nums; }
+  .label   { font-family: var(--font-mono), monospace; text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.58rem; color: var(--ink-3); }
+  .stamp-text { color: var(--stamp); }
+
+  /* orange certification stamp (rotated, outlined) */
+  .cert {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    border: 2px solid var(--stamp); color: var(--stamp);
+    font-family: var(--font-mono), monospace; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.58rem;
+    padding: 0.25rem 0.6rem; transform: rotate(-2deg);
+  }
+
+  /* ── redacted block — community reality engine ─────────────── */
+  .redacted {
+    position: relative; cursor: help;
+    background: var(--redact); color: transparent;
+    transition: color 0.35s ease, background 0.35s ease;
+    border-radius: 0; padding: 0 0.15em;
+  }
+  .redacted:hover { background: transparent; color: var(--ink); }
+
+  /* dossier rule line */
+  .rule { border-top: 2px solid var(--ink); }
+  .rule-dotted { border-top: 2px dotted var(--ink-3); }
+
+  /* manila folder tab */
+  .folder-tab {
+    background: var(--paper-2); border: 2px solid var(--ink); border-bottom: none;
+    border-radius: 0; padding: 0.3rem 1rem; display: inline-block;
+  }
+
+  .bar-track { background: var(--paper-2); border: 2px solid var(--ink); border-radius: 0; overflow: hidden; }
+  .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+}
+
+/* ── signal lock stamp animation ──────────────────────────────── */
+@keyframes stamp-in {
+  0%   { transform: scale(2.2) rotate(-14deg); opacity: 0; filter: blur(2px); }
+  55%  { transform: scale(0.92) rotate(2deg);  opacity: 1; filter: none; }
+  80%  { transform: scale(1.05) rotate(-0.5deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes lock-ring {
+  0%   { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes warn-flash {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.55; }
+}
+@keyframes confidence-tick {
+  0%, 100% { opacity: 1; }
+  40%       { opacity: 0.3; }
+}
+
+.stamp-in       { animation: stamp-in 0.46s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+.warn-flash     { animation: warn-flash 2.2s ease-in-out infinite; }
+.conf-tick      { animation: confidence-tick 1.8s ease-in-out 3; }
+
+/* confidence stamp colour variants */
+.cs-locked      { background: var(--ink);   color: var(--paper); }
+.cs-verified    { background: var(--ink);   color: var(--paper); }
+.cs-high        { background: var(--stamp); color: var(--paper); }
+.cs-moderate    { border: 2px solid var(--ink); color: var(--ink); background: transparent; }
+.cs-low         { background: #c0392b; color: var(--paper); }
+.cs-fragment    { background: #7d1c1c; color: var(--paper); }
+
+/* node lock ring — position: absolute sibling */
+.lock-ring {
+  position: absolute; inset: -6px; border-radius: 50%;
+  border: 2px solid var(--stamp);
+  pointer-events: none;
+  animation: lock-ring 0.7s ease-out forwards;
+}
+
+/* pulse-winner — subtle orange glow on the winning compare card */
+@keyframes pulse-winner {
+  0%, 100% { box-shadow: 5px 5px 0 0 var(--stamp); }
+  50%       { box-shadow: 5px 5px 0 0 var(--stamp), 0 0 22px rgba(255,69,0,0.2); }
+}
+.pulse-winner { animation: pulse-winner 2.8s ease-in-out infinite; }
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
